@@ -180,18 +180,11 @@ class MeteoLocalityScraper(MeteoAPI):
     def get_localities(self) -> None:
         print('==> loading all localities ...')
         has_next = True
-        page = 1
 
-        while has_next:
-            result = self.get_request(
-                f"{self.nexties_api_url}/localities?page={page}", header=True)
-
-            if 'hydra:view' in result.keys() and 'hydra:next' in result['hydra:view']:
-                has_next = True
-            else:
-                has_next = False
-
-            for item in result['hydra:member']:
+        #nouveau get 16 12 2026
+        try:
+            result = self.get_request(f"{self.nexties_api_url}/localities/list", header=True)
+            for item in result:
                 if item['gps']:
                     location = item['gps'].split(',')
                     self.localities.append({
@@ -200,8 +193,9 @@ class MeteoLocalityScraper(MeteoAPI):
                         'long': location[1],
                         'name': item['name']
                     })
-
-            page += 1
+                    
+        except Exception as e:
+            input(f'Erreur dans get des localités : {e}')
 
         self.save()
 
