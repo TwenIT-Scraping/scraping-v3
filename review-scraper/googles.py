@@ -142,7 +142,7 @@ class BaseGoogleScrap(Scraping):
                 except Exception as e:
                     input(f'élément à cliquer non trouvable, check selecteur et navigateur => {e}')
             else:
-                input('pas de structure de page complexe, TAPEZ ENTRER pour CONTINUER') #input ici pour mieux vérifier car 3 types de view pour google (13 05 2026)
+                print('pas de structure de page complexe, TAPEZ ENTRER pour CONTINUER') #input ici pour mieux vérifier car 3 types de view pour google (13 05 2026)
             # except Exception as e:
             #     # input(f'{e} -> pas de nouveau affichage detecté le 03 12 2025')
             #     input('pas de structure de page complexe, TAPEZ ENTRER pour CONTINUER') #input ici pour mieux vérifier car 3 types de view pour google (13 05 2026)
