@@ -411,7 +411,7 @@ class BaseGoogleScrap(Scraping):
                 time.sleep(random.randint(2, 5))
             except:
                 input('erreur clique')
-                pass
+                # pass
             try:
                 #accept_btn for google not travel
                 time.sleep(3)
