@@ -410,6 +410,7 @@ class BaseGoogleScrap(Scraping):
                 self.driver.execute_script("arguments[0].click();", accept_btn)
                 time.sleep(random.randint(2, 5))
             except:
+                input('erreur clique')
                 pass
             try:
                 #accept_btn for google not travel
