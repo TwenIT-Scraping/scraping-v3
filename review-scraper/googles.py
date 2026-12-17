@@ -238,7 +238,6 @@ class BaseGoogleScrap(Scraping):
                 time.sleep(3)
                 accept_btn = self.driver.find_element(By.CSS_SELECTOR,"button[aria-label*='Tout accepter'], button[aria-label*='Accept all'], button[aria-label*='Aceptar todo']")
                 accept_btn.click()
-                input('CLIQUE COOKIES')
                 time.sleep(random.randint(2, 5))
             except:
                 input('pas de button cookies sur google travel')
