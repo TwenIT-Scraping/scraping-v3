@@ -90,7 +90,8 @@ class BaseGoogleScrap(Scraping):
         return True if '&topic=mid:/' in self.driver.current_url else False
     
     def is_travel(self) -> bool:
-        return True if '/travel/' in self.driver.current_url else False
+        # return True if '/travel/' in self.driver.current_url else False
+        return True if '/travel/' in self.url else False
 
 
     def load_reviews(self) -> None:
