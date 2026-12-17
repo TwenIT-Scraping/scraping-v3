@@ -402,6 +402,9 @@ class BaseGoogleScrap(Scraping):
             #end 21 11 2025
             self.scrap()
             try:
+                #sur serveur 17 12 2026 , présence de nouveau défilement
+                self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+                
                 time.sleep(3)
                 accept_btn = self.driver.find_element(
                     By.XPATH, "//span[contains(text(), 'Tout accepter') or contains(text(), 'Accept all')], or contains(text(), 'Aceptar todo')")
