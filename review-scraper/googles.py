@@ -401,25 +401,27 @@ class BaseGoogleScrap(Scraping):
                 return
             #end 21 11 2025
             self.scrap()
-            try:
-                #sur serveur 17 12 2026 , présence de nouveau défilement
-                self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-                time.sleep(3)
-                accept_btn = self.driver.find_element(
-                    By.XPATH, "//span[contains(text(), 'Tout accepter') or contains(text(), 'Accept all') or contains(text(), 'Aceptar todo')]")
-                self.driver.execute_script("arguments[0].click();", accept_btn)
-                time.sleep(random.randint(2, 5))
-            except:
-                input('erreur clique')
-                # pass
-            try:
-                #accept_btn for google not travel
-                time.sleep(3)
-                accept_btn = self.driver.find_element(By.XPATH, '//*[@id="yDmH0d"]/c-wiz/div/div/div/div[2]/div[1]/div[3]/div[1]/div[1]/form[2]/div/div/button/span[6]')
-                self.driver.execute_script("arguments[0].click();", accept_btn)
-                time.sleep(random.randint(2, 5))
-            except:
-                pass
+            if "/travel" in url:
+                try:
+                    #sur serveur 17 12 2026 , présence de nouveau défilement
+                    self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+                    time.sleep(3)
+                    accept_btn = self.driver.find_element(
+                        By.XPATH, "//span[contains(text(), 'Tout accepter') or contains(text(), 'Accept all') or contains(text(), 'Aceptar todo')]")
+                    self.driver.execute_script("arguments[0].click();", accept_btn)
+                    time.sleep(random.randint(2, 5))
+                except:
+                    input('pas de button cookies sur google travel')
+                    # pass
+            else:
+                try:
+                    #accept_btn for google not travel
+                    time.sleep(3)
+                    accept_btn = self.driver.find_element(By.XPATH, '//*[@id="yDmH0d"]/c-wiz/div/div/div/div[2]/div[1]/div[3]/div[1]/div[1]/form[2]/div/div/button/span[6]')
+                    self.driver.execute_script("arguments[0].click();", accept_btn)
+                    time.sleep(random.randint(2, 5))
+                except:
+                    input('pas de button cookies sur google non travel')
             time.sleep(5)
             WebDriverWait(self.driver, 10)
             if self.check_page():
