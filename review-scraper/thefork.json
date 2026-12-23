@@ -1,0 +1,76 @@
+{
+    "thefork": {
+        "has_pagination": true,
+        "pagination_type": "button",
+        "optional_fields": [],
+        "paginator_locator": [
+                {
+                    "by_tag_only": false,
+                    "tag": "button",
+                    "attr_key": "class",
+                    "attr_value": "css-wpc1xci"
+                }
+            ],
+        "container_locator": [
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "data-testid",
+                    "attr_value": "review-list-wrapper"
+                }
+            ],
+        "reviews": [
+                {
+                    "by_tag_only": false,
+                    "tag": "li",
+                    "attr_key": "data-testid",
+                    "attr_value": "restaurant-page-review-item"
+                }
+            ],
+        "review": {
+            "author": [
+                {
+                    "by_tag_only": false,
+                    "tag": "span",
+                    "attr_key": "class",
+                    "attr_value": "css-1c3x4tn",
+                    "target": "text"
+                }
+            ],
+            "comment": [
+                {
+                    "by_tag_only": false,
+                    "tag": "p",
+                    "attr_key": "data-test",
+                    "attr_value": "read-more",
+                    "target": "text"
+                }
+            ],
+            "rating": [
+                {
+                    "by_tag_only": false,
+                    "tag": "span",
+                    "attr_key": "class",
+                    "attr_value": "css-hkvb99", 
+                    "target": "text"
+                }
+            ],
+            "date_review": [
+                    {
+                        "by_tag_only": false,
+                        "tag": "div",
+                        "attr_key": "class",
+                        "attr_value": "css-5bka4x",
+                        "target": "child",
+                        "child": {
+                            "by_tag_only": false,
+                            "tag": "span",
+                            "attr_key": "class",
+                            "attr_value": "css-1w9yton",
+                            "target": "text"
+                        }
+                }
+            ]
+        }
+    }
+}

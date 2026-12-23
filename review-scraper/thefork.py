@@ -13,12 +13,14 @@ from changeip import refresh_connection
 import json
 import os
 import requests
+from dotenv import load_dotenv
+from colorama import Fore
+import traceback
 
-API_TOKEN_PROD="Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3MTc1MjEzNDAsImV4cCI6MzI3MjcyMTM0MCwicm9sZXMiOlsiUk9MRV9FUkVQIiwiUk9MRV9DVVNUT01FUiIsIlJPTEVfQVBJIiwiUk9MRV9VU0VSIl0sInVzZXJuYW1lIjoic2NyYXBAbmV4dGllcy5sYW4ifQ.SOZZSGN2srNGnR79SIlYkxIoi6_4Ei-wLA6uh5tWmbkBDtnQX50uuLO2ZEX_yymEouvC97WQUzWo2-_ArBzXnkyHzHZnAtIbZ23FHN3UGkKoez_z6r6zS3iUQV66xywwiEnPUMGzHK8nfZIy5hLdYzFxG937U3nrQN7IJ2neLnzeIid8VIz-m9rulDkKRkDC_C8BEdg5E_N5KGlyZSb14KqTha0-3WTTBt6wFhQIKY70FsdWClCGB_WwSUaAT_aSCZNZxcbDa6z9IS7Tw_auwCuyJfj8_Pztpy9eHswE_Nw3niHJJQz5yZBZoonpHS7poIPxZCzbF1qGFAmAG_jk4A"
-API_ENDPOINT = "https://api.nexties.fr/api/review/multi"
-
-
-
+load_dotenv()
+#07 12 2026 : Thierry a mis tout en brut ici
+API_TOKEN_PROD= os.environ.get("API_TOKEN_PROD")
+API_ENDPOINT = os.environ.get("API_URL_PROD")
 
 def check_element_by_locator(element:object, locator:dict) -> bool:
     print(f"locator {locator}")
@@ -75,6 +77,8 @@ def extract_element_by_locator(element:object, locator:dict, default:object=None
                     sub_element = element.find(locator['child']['tag'])
                 else:
                     sub_element = element.find(locator['child']['tag'], {locator['child']['attr_key']:locator['child']['attr_value']})
+
+                # input(f'element : {element} et sub_element : {sub_element}') #attention, parfois le check selecteur ne voit pas les selcteurs des sub element, bien suivre scrupuleusement
                 if locator['child']['target'] == 'attribute':
                     return clean_text(sub_element[locator['child']['value_attr']])
                 else:
@@ -110,13 +114,14 @@ class TheForkPageExtractor():
     def format_date(self, date_str:str) -> object:
         today = datetime.now()
         date = None
+        # input(f'date tonga ato am format_date() : {date_str}')
         date_str = date_str.lower()
         if 'hier' in date_str:
             date =  (datetime.now() - timedelta(days=-1)).strftime('%d/%m/%Y')
         elif 'il y a' in date_str:
-            date_split = date_str.replace('il ','').strip().split(' ')
+            date_split = date_str.replace('il y a','').strip().split(' ') #ajout de il y a replace car seulement il ici avant 16 12 2026
             if date_split[0] == "1":
-                if date_split[1] == "jour":
+                if date_split[1] == "jour" or date_split[1] == "jours": #sur thefork meme 1 jours est au pluriels
                     date = datetime.strftime(today + timedelta(days=-1), '%d/%m/%Y')
                 if date_split[1] == "semaine":
                     date = datetime.strftime(today + timedelta(days=-7), '%d/%m/%Y')
@@ -132,7 +137,7 @@ class TheForkPageExtractor():
                 if date_split[1] == "mois":
                     date = datetime.strftime(today + timedelta(days=-31*(int(date_split[0]))), '%d/%m/%Y')
         #fin format date for new type hotel page 17 12 2024
-
+        # input(f'date formatté : {date}')
         return date
 
     def get_last_date(self) -> datetime:
@@ -163,6 +168,8 @@ class TheForkPageExtractor():
         return self.page_data_source['url']
 
     def normalize_data(self) -> None:
+        count = 1
+        
         for data in self.page_data:
             new_data = {}
             for key in list(data.keys()):
@@ -181,7 +188,13 @@ class TheForkPageExtractor():
 
             if 'https://' not in new_data['url']:
                 new_data['url'] = 'https://' + new_data['url']
+            
+            # print(f'{Fore.BLUE} --- On a {len(self.cleaned_data)} review(s) --- valide après nettoyage \t \t {Fore.WHITE}') debogage
+            # print(f'Voici le review nettoyé n°{count} -- {new_data}')
+            print('         ')
             self.cleaned_data.append(new_data)
+            count += 1
+        print(f'{Fore.BLUE} --- On a {len(self.cleaned_data)} review(s) --- valide après nettoyage (apres extraction) \t \t {Fore.WHITE}')
 
     def extract(self):
         reviews = get_all_element_by_locator(self.page_data_source['web_page'], self.selectors['reviews'])
@@ -200,14 +213,15 @@ class TheForkPageExtractor():
                             continue
                         else:
                             valid_data = False
-                            print(review)
+                            print(f'review non validé à vérifier ---- {review}')
 
                 if valid_data:
+                    print(f'review valide ------ {review}')
                     self.page_data.append(review)
 
-        self.normalize_data()
-        with open(f'./output/data_{self.establishment}.json',encoding='utf-8', mode='a') as openfile:
-            openfile.write(json.dumps(self.cleaned_data, indent=4))
+        print(f'{Fore.BLUE} --- On a {len(self.page_data)} review(s) --- valide après extraction \t \t {Fore.WHITE}')
+
+        # self.normalize_data() Thierry a aussi appelé 2 fois normalize data
 
     def post_request(self, cleaned_data:list) -> None:
         global API_ENDPOINT, API_TOKEN_PROD
@@ -215,39 +229,52 @@ class TheForkPageExtractor():
         encoded_data = json.dumps(data)
         try:
             response = requests.post(
-                url= API_ENDPOINT,
+                url= f'{API_ENDPOINT}/review/multi',
                 headers = {
                     'Authorization': API_TOKEN_PROD
                 },
                 data=encoded_data,
                 verify=False,
                 timeout=60)
-            print(f"server response {response.status_code}")
-            print(response.json())
+            #07 12 2026 : modification pour plus de clarté sur le statut de la requête
+            if "2" in str(response.status_code)[0]:
+                print(f"{Fore.GREEN} data uploaded successfully for {self.establishment} -- statut {response.status_code} {Fore.WHITE}")
+                print(response.json())
+            else:
+                print(f" {Fore.RED} data upload failed for {self.establishment} -- statut {response.status_code} -- \t response.json() avec erreur : {response.json()} {Fore.WHITE}")
+                input("Erreur post review")
         except Exception as e:
-            print(e)
+            input(f"Erreur post request() --- {e}")
 
     def post_data(self) -> None:
         """## Post data to the API
-
         ### Args:
             - `cleaned_data (list)`: data to be sent
         """
-        print("data cleaned")
-        print(self.cleaned_data)
+        # input(f"self.cleaned_data: {self.cleaned_data}")
         cleaned_data = []
         data_count = len(self.cleaned_data)
-        if data_count % 50 > 1:
-            cleaned_data = self.split_data(self.cleaned_data, by=50)
+        #ce sont les données clean et passé en base qui seront sauvegardé en local
+        with open(f'./output/data_{self.source}_ID_{self.establishment}.json',encoding='utf-8', mode='a') as openfile:
+            openfile.write(json.dumps(self.cleaned_data, indent=4))
 
+        # traceback.print_stack() #j'en ai eu besoin pour voir qui appel qui
 
-        for i in cleaned_data:
+        # input(f"Nous avons {data_count} données à envoyés , datacount / 50 = {data_count % 50}")
+
+        #je ne comprends pas ce que Thierry a voulu faire avec ça, du coup je change en post uniquement
+        # if data_count % 50 > 1:
+        #     cleaned_data = self.split_data(self.cleaned_data, by=50)
+        # for i in cleaned_data:
+        #     self.post_request(i)
+        #     time.sleep(1)
+
+        for i in self.split_data(self.cleaned_data, by=50):
             self.post_request(i)
             time.sleep(1)
 
-        
-
     def split_data(self, data_to_split:list, by:int) -> list:
+        #on en a besoin si les données à envoyé sur serveur sont par centaines , c'est pour alléger la requete vers l'api
         """## split a large of list of data in to small list
 
         ### Args:
@@ -263,8 +290,6 @@ class TheForkPageExtractor():
         """## Post correct data to the API
         """
         print(" ==> saving ...")
-
-
         data_count = len(self.cleaned_data)
         print(f" {data_count} data to upload")
         print(self.cleaned_data)
@@ -278,10 +303,9 @@ def display_reviews(driver:Driver, from_index:int=0):
         driver.short_random_sleep()
         cards_elements = driver.select_all("li[data-testid='restaurant-page-review-item']")
     except Exception as e:
-        print("card container not found or selectors invalid")
-        pass
+        input(f"card container not found or selectors invalid -- {e}")
+
     print(f"{len(cards_elements)} reviews found")
-    print("card container not found or selectors invalid")
 
 def load_selectors(selector_name:str) -> dict:
     """## Load the selector from the json file
@@ -351,6 +375,7 @@ def build_selectors(page:str, selectors:list) -> dict | None:
 
         #check missing key of review selector
         current_new_selector_keys = [item for item in list(new_selector['review'].keys()) if item not in selectors['optional_fields']]
+        # input(f'required_review_keys = {set(required_review_keys)} et current_new_selector_keys = {set(current_new_selector_keys)}')
         if set(required_review_keys) == set(current_new_selector_keys):
             print(' ==> valid selector generated')
             return new_selector
@@ -375,11 +400,12 @@ def build_selectors(page:str, selectors:list) -> dict | None:
                 "--disable-fingerprinting"])
 def thefork_task(driver: Driver, data:list):
     print(f"path : {os.path.abspath(__file__)}")
-    driver.get(data['url'])
+    driver.get(f"{data['url']}/avis") #07 12 2026 , j'ai mis en brute /avis dans l'url
     driver.short_random_sleep()
     driver.reload()
-    print("sleeping 20s")
-    time.sleep(20)
+    sleeping = 20 #primordiale pour éviter le captcha en plus du reload
+    print(f'attente de {sleeping} secondes')
+    time.sleep(sleeping)
 
     waiting_time = 1
     while not driver.current_url == f"{data['url']}/avis":
@@ -416,37 +442,68 @@ def thefork_task(driver: Driver, data:list):
 
         valid_selector = build_selectors(soupify(driver.page_html), selectors)
         page_data_source = {'web_page':soupify(driver.select(create_selector(valid_selector['container_locator']))), 'url': driver.current_url}
-        
-        
+    
         t = TheForkPageExtractor(
-        page_data_source=page_data_source,
-        selectors=valid_selector,
-        settings=data['id'],
-        establishment=data['establishment_id'],
-        language=data['language'])
-        t.post_data()
-
-        if 'paginator_locator' in list(valid_selector.keys()):
-            try:
-                last_review = driver.select_all("li[data-testid='restaurant-page-review-item]")[-1]
-                last_review.scorll_into_view()
-                next_page = driver.select(create_selector(valid_selector['paginator_locator']))
-                if bool(next_page):
-                    next_page.scroll_into_view()
-                    driver.short_random_sleep()
-                    if (data['last_review_date'] == None) or (data['last_review_date'] == ""):
-                        if t.get_last_date() < (datetime.now() - timedelta(days=365)):
-                            print(f"{t.get_last_date()} < {(datetime.now() - timedelta(days=365))}")
-                            print("Last date valid reached")
-                            break
-
-                    page_index += 1
-                else:
-                    break
-            except:
-                print("failed to click next")
-                pass
+                                page_data_source = page_data_source,
+                                selectors = valid_selector,
+                                settings=data['id'],
+                                establishment=data['establishment_id'],
+                                language=data['language'])
         
+        # t.post_data() je ne sais pas pourquoi Thierry a mis un deuxième appel de post distinct ici, ça m'a fait galérer
+
+        #17 12 2026 : mieux gérer
+        driver.short_random_sleep()
+        if (data['last_review_date'] == None) or (data['last_review_date'] == ""):
+            if t.get_last_date() < (datetime.now() - timedelta(days=365)):
+                print(f"{t.get_last_date()} < {(datetime.now() - timedelta(days=365))}")
+                print("\t")
+                print(f"{Fore.BLUE} La date en cours est atteinte {Fore.WHITE}")
+                break
+        else: #ajouté le 16 12 2026 
+            if t.get_last_date() < datetime.strptime(data['last_review_date'], '%d/%m/%Y'): 
+                print(f"{t.get_last_date()} < {datetime.strptime(data['last_review_date'], '%d/%m/%Y')}")
+                print("\t")
+                print(f"{Fore.BLUE} La date en cours est atteinte {Fore.WHITE}")
+                break
+        #check des paginations si ça existe
+        if 'paginator_locator' in list(valid_selector.keys()):
+            next_page = driver.select(create_selector(valid_selector['paginator_locator']))
+            if bool(next_page):
+                next_page.scroll_into_view()
+                driver.short_random_sleep()
+                next_page.click() #16 12 2026
+                page_index += 1
+            else:
+                input(f'{Fore.RED} selecteur paginator_locator à vérifier {Fore.WHITE}')
+
+        #ancien par Thierry
+        # if 'paginator_locator' in list(valid_selector.keys()):
+        #     try:
+        #         last_review = driver.select_all("li[data-testid='restaurant-page-review-item]")[-1]
+        #         last_review.scroll_into_view() #fausse frappe de Thierry srcoll ici
+        #         next_page = driver.select(create_selector(valid_selector['paginator_locator']))
+        #         if bool(next_page):
+        #             next_page.scroll_into_view()
+        #             driver.short_random_sleep()
+        #             if (data['last_review_date'] == None) or (data['last_review_date'] == ""):
+        #                 if t.get_last_date() < (datetime.now() - timedelta(days=365)):
+        #                     print(f"{t.get_last_date()} < {(datetime.now() - timedelta(days=365))}")
+        #                     print("Last date valid reached")
+        #                     break
+        #             else: #ajouté le 16 12 2026
+        #                 if t.get_last_date() < datetime.strptime(data['last_review_date'], '%d/%m/%Y'):
+        #                     print(f"{t.get_last_date()} < {datetime.strptime(data['last_review_date'], '%d/%m/%Y')}")
+        #                     print("Last date valid reached")
+        #                     break
+                        
+        #             next_page.click() #16 12 2026
+        #             page_index += 1
+        #         else: 
+        #             break
+        #     except:
+        #         print("failed to click next")
+        #         pass
 
     driver.short_random_sleep()
     driver.close()
