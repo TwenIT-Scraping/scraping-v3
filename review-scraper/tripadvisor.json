@@ -83,7 +83,7 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
-                    "attr_value": "fIrGe _T",
+                    "attr_value": "fIrGe _T _c",
                     "target": "text"
                 }
             ],
@@ -143,7 +143,7 @@
                     "by_tag_only": false,
                     "tag": "span",
                     "attr_key": "class",
-                    "attr_value": "iSNGb _R Me S4 H3 Cj",
+                    "attr_value": "biGQs _P ZNjnF",
                     "target": "text"
                 },
                 {
@@ -231,6 +231,20 @@
                         "attr_value": "BMQDV _F Gv wSSLS SwZTJ FGwzt ukgoS",
                         "target": "text"
                     }
+                },
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "kuGlR c",
+                    "target": "child",
+                    "child":{
+                        "by_tag_only": false,
+                        "tag": "a",
+                        "attr_key": "class",
+                        "attr_value": "BMQDV Ci BF SwZTJ FGwzt ukgoS",
+                        "target": "text"
+                    }
                 }
             ],
             "comment": [
@@ -252,22 +266,9 @@
             "url": [
                 {
                     "by_tag_only": false,
-                    "tag": "div",
+                    "tag": "h3",
                     "attr_key": "data-test-target",
                     "attr_value": "review-title",
-                    "target":"child",
-                    "child":{
-                        "by_tag_only": true,
-                        "tag":"a",
-                        "target":"attribute",
-                        "value_attr":"href"
-                    }
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "_c",
                     "target":"child",
                     "child":{
                         "by_tag_only": true,
@@ -285,6 +286,26 @@
                 }
             ],
             "date_review": [
+               {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "ZRBpD P _c",
+                    "target": "child",
+                    "child": {
+                        "by_tag_only": true,
+                        "tag": "div",
+                        "target": "text",
+                        "class":"biGQs _P VImYz AWdfh"
+                    }
+                },
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "biGQs _P VImYz AWdfh",
+                    "target": "text"
+                },
                 {
                     "by_tag_only": false,
                     "tag": "div",
@@ -322,11 +343,39 @@
                     "by_tag_only": false,
                     "tag": "span",
                     "attr_key": "class",
-                    "attr_value": "biGQs _P ZNjnF",
+                    "attr_value": "jbMzD c u",
                     "target":"text"
                 }
             ],
             "date_visit": [
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "f O Q1",
+                    "target": "child",
+                    "child":{
+                        "by_tag_only": false,
+                        "tag": "span",
+                        "attr_key": "class",
+                        "attr_value": "biGQs _P VImYz xENVe",
+                        "target": "text"
+                    }
+                },
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "AMuhB f O",
+                    "target": "child",
+                    "child":{
+                        "by_tag_only": false,
+                        "tag": "span",
+                        "attr_key": "class",
+                        "attr_value": "biGQs _P VImYz xENVe",
+                        "target": "text"
+                    }
+                },
                 {
                     "by_tag_only": false,
                     "tag": "span",
@@ -338,36 +387,15 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
-                    "attr_value": "TgEgi",
+                    "attr_value": "c BB V",
                     "target": "child",
                     "child":{
                         "by_tag_only": false,
-                        "tag": "div",
+                        "tag": "span",
                         "attr_key": "class",
-                        "attr_value": "biGQs _P fiohW ezezH",
+                        "attr_value": "biGQs VImYz xENVe",
                         "target": "text"
                     }
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "lszGc",
-                    "target": "child",
-                    "child":{
-                        "by_tag_only": false,
-                        "tag": "div",
-                        "attr_key": "class",
-                        "attr_value": "biGQs _P fiohW fOtGX",
-                        "target": "text"
-                    }
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "span",
-                    "attr_key": "class",
-                    "attr_value": "biGQs _P ZNjnF",
-                    "target": "text"
                 }
             ]
         }
@@ -387,12 +415,31 @@
         "container_locator": [
             {
                 "by_tag_only": false,
+                "tag": "div",
+                "attr_key": "class",
+                "attr_value": "RYdlV"
+            },
+            {
+                "by_tag_only": false,
                 "tag": "section",
                 "attr_key": "id",
                 "attr_value": "REVIEWS"
+            },
+            {
+                "by_tag_only": false,
+                "tag": "div",
+                "attr_key": "data-test-target",
+                "attr_value": "reviews-tab"
             }
+
         ],
         "reviews": [
+            {
+                "by_tag_only": false,
+                "tag": "div",
+                "attr_key": "data-automation",
+                "attr_value":"tab"
+            },
             {
                 "by_tag_only": false,
                 "tag": "div",
@@ -415,11 +462,31 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
+                    "attr_value": "biGQs _P VImYz AWdfh",
+                    "target": "text"
+                },
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
                     "attr_value": "biGQs _P pZUbB KxBGd",
                     "target": "text"
                 }
             ],
             "url": [
+                {
+                    "by_tag_only": false,
+                    "tag": "h3",
+                    "attr_key": "class",
+                    "attr_value": "biGQs _P SewaP qWPrE ncFvv ezezH",
+                    "target":"child",
+                    "child":{
+                        "by_tag_only": true,
+                        "tag":"a",
+                        "target":"attribute",
+                        "value_attr":"href"
+                    }
+                },
                 {
                     "by_tag_only": false,
                     "tag": "div",
@@ -446,7 +513,14 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
-                    "attr_value": "biGQs _P pZUbB ncFvv osNWb",
+                    "attr_value": "biGQs _P VImYz ncFvv navcl",
+                    "target":"text"
+                },
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "biGQs _P VImYz navcl",
                     "target":"text"
                 }
             ],
@@ -457,7 +531,15 @@
                     "attr_key": "class",
                     "attr_value": "RpeCd",
                     "target": "text"
+                },
+                {
+                    "by_tag_only": false,
+                    "tag": "div",
+                    "attr_key": "class",
+                    "attr_value": "jXCrq",
+                    "target":"text"
                 }
+                
             ]
         }
     },
@@ -474,6 +556,12 @@
             }
         ],
         "container_locator": [
+            {
+                "by_tag_only": false,
+                "tag": "div",
+                "attr_key": "data-test-target",
+                "attr_value": "reviews-tab"
+            },
             {
                 "by_tag_only": false,
                 "tag": "section",
@@ -498,23 +586,18 @@
             {
                 "by_tag_only": false,
                 "tag": "div",
-                "attr_key": "data-automation",
-                "attr_value":"reviewCard"
-            },
-            {
-                "by_tag_only": false,
-                "tag": "div",
                 "attr_key": "class",
-                "attr_value":"FRFxD _u"
+                "attr_value":"mSOQy"
             }
+            
         ],
         "review": {
             "author": [
                 {
                     "by_tag_only": false,
-                    "tag": "a",
+                    "tag": "span",
                     "attr_key": "class",
-                    "attr_value": "BMQDV _F Gv wSSLS SwZTJ FGwzt ukgoS",
+                    "attr_value": "biGQs _P ezezH",
                     "target": "text"
                 }
             ],
@@ -523,16 +606,16 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
-                    "attr_value": "biGQs _P pZUbB KxBGd",
+                    "attr_value": "biGQs _P VImYz AWdfh",
                     "target": "text"
                 }
             ],
             "url": [
                 {
                     "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "biGQs _P fiohW qWPrE ncFvv fOtGX",
+                    "tag": "h3",
+                    "attr_key": "data-test-target",
+                    "attr_value": "review-title",
                     "target":"child",
                     "child":{
                         "by_tag_only": true,
@@ -554,21 +637,8 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
-                    "attr_value": "biGQs _P pZUbB ncFvv osNWb",
+                    "attr_value": "biGQs _P VImYz ncFvv navcl",
                     "target":"text"
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "biGQs _P eVqsT hmDzD",
-                    "target": "child",
-                    "child": {
-                        "by_tag_only": true,
-                        "tag": "span",
-                        "target": "attribute",
-                        "value_attr": "title"
-                    }
                 }
             ],
             "date_visit": [
@@ -576,28 +646,7 @@
                     "by_tag_only": false,
                     "tag": "div",
                     "attr_key": "class",
-                    "attr_value": "Szuxy",
-                    "target": "text"
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "IlciT",
-                    "target": "text"
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "aVuQn",
-                    "target": "text"
-                },
-                {
-                    "by_tag_only": false,
-                    "tag": "div",
-                    "attr_key": "class",
-                    "attr_value": "biGQs _P fiohW fOtGX",
+                    "attr_value": "biGQs _P SewaP AWdfh",
                     "target": "text"
                 }
             ]
