@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from colorama import Fore
 
 load_dotenv()
-#"07 12 2026" car Thierry a mis en brut ici les token
+#"07 12 2026" token non en brut
 API_TOKEN_PROD = os.getenv("API_TOKEN_PROD")
 API_ENDPOINT = os.getenv("API_URL_PROD")
 
@@ -1181,7 +1181,7 @@ class TripadvisorPageDataExtractor(object):
                         return f"{day}/{month}/{year}"
 
     def format_date_restaurant(self, date_str:str) -> object:
-        print(date_str)
+        input(f'Date à formatter ---- {date_str}')
         match self.lang:
             #29 07 2026 : anticipation si il y a des self.lang = en
             case 'com' | 'en':
